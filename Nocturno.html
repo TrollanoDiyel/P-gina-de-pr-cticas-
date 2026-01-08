@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro Nocturno</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Registro Nocturno</h1>
+
+  <label for="fecha">Fecha:</label>
+  <input type="date" id="fecha">
+
+  <label for="hora">Hora:</label>
+  <input type="time" id="hora">
+
+  <label for="oficial">Oficial de seguridad:</label>
+  <input type="text" id="oficial">
+
+  <br><br>
+  <button onclick="generarTexto()">Generar Reporte</button>
+  <button onclick="location.href='index.html'">Volver</button>
+
+  <h2>Reporte generado:</h2>
+  <div id="reporte" class="reporte-box"></div>
+
+  <script>
+    function generarTexto() {
+      const fecha = document.getElementById("fecha").value;
+      const hora = document.getElementById("hora").value;
+      const oficial = document.getElementById("oficial").value;
+
+      const texto = `
+      <p><strong>📌 *Fecha*:</strong> ${fecha}</p>
+      <p><strong>📌 *Hora*:</strong> ${hora}</p>
+      <p><strong>📌 *Asunto*:</strong> Estatus de cámaras - galpón externo</p>
+
+      <p>Para la hora, a través del monitoreo de cámara se realiza recorrido visual y barrido en las cámaras del galpón externo, encontrándose el área sin novedad y grabado correcto:</p>
+
+      <p>Cámara (01)<br>
+      Cámara (02)<br>
+      Cámara (03)<br>
+      Cámara (04)<br>
+      Cámara (05)<br>
+      Cámara (06)</p>
+
+      <p><strong> *Oficial de seguridad*</strong></p>
+      <p>${oficial}</p>
+      `;
+
+      document.getElementById("reporte").innerHTML = texto;
+    }
+  </script>
+</body>
+</html>
